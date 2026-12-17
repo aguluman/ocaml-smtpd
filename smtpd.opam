@@ -12,7 +12,7 @@ doc: "https://github.com/mtelvers/ocaml-smtpd"
 bug-reports: "https://github.com/mtelvers/ocaml-smtpd/issues"
 depends: [
   "ocaml" {>= "5.0"}
-  "dune" {>= "3.0" & >= "3.25"}
+  "dune" {>= "3.25"}
   "conf-pam" {build}
   "eio" {>= "1.7"}
   "eio_main" {>= "1.7"}
@@ -48,3 +48,4 @@ build: [
   ]
 ]
 dev-repo: "git+https://github.com/mtelvers/ocaml-smtpd.git"
+x-maintenance-intent: ["(latest)"]
