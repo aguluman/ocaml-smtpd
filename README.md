@@ -43,9 +43,14 @@ Implements [RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321) (SMTP) with
 ### Building
 
 ```bash
-opam install . --deps-only
+opam install . --deps-only --locked
 dune build
 ```
+
+The committed `smtpd.opam.locked` fixes every dependency, direct and
+transitive, to the versions Chaufr's mail server was built and deployed with.
+After upgrading dependencies, run `make lock` and commit the updated lock file
+with the change.
 
 ### Running Tests
 

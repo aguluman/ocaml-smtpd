@@ -16,6 +16,7 @@ help:
 	@echo "  make rollback   go back to the binary before the last deploy"
 	@echo "  make status     whether smtpd runs, and its memory"
 	@echo "  make logs       the last lines of smtpd's log"
+	@echo "  make lock       lock installed dependency versions into smtpd.opam.locked"
 
 build:
 	@dune build
@@ -55,4 +56,9 @@ status:
 logs:
 	@ssh -t $(HOST) 'sudo journalctl -u smtpd -n 30 --no-pager'
 
-.PHONY: help build test release check deploy rollback status logs
+lock:
+	@opam lock .
+	@echo "updated smtpd.opam.locked; commit it alongside the dependency change"
+	@git --no-pager diff -- smtpd.opam.locked || true
+
+.PHONY: help build test release check deploy rollback status logs lock
